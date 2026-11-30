@@ -22,7 +22,8 @@ class ProjectController extends Controller
 
     public function store(ProjectRequest $request): ProjectResource
     {
-        $project = Project::create($request->validated());
+        $project = Project::create($request->safe()->except('images'));
+        $this->storeImages($request, $project);
 
         return new ProjectResource($project->refresh()->load('images'));
     }
@@ -34,7 +35,8 @@ class ProjectController extends Controller
 
     public function update(ProjectRequest $request, Project $project): ProjectResource
     {
-        $project->update($request->validated());
+        $project->update($request->safe()->except('images'));
+        $this->storeImages($request, $project);
 
         return new ProjectResource($project->refresh()->load('images'));
     }
@@ -59,5 +61,25 @@ class ProjectController extends Controller
         $project->delete();
 
         return response()->noContent();
+    }
+
+    private function storeImages(ProjectRequest $request, Project $project): void
+    {
+        $files = $request->file('images', []);
+        $nextSortOrder = (int) $project->images()->max('sort_order') + 1;
+        $hasCover = $project->images()->where('is_cover', true)->exists();
+
+        foreach ($files as $index => $file) {
+            $path = $file->store('projects', 'public');
+            if (! $path) {
+                abort(500, 'An image could not be saved. Check the server upload storage and try again.');
+            }
+
+            $project->images()->create([
+                'image_path' => $path,
+                'is_cover' => ! $hasCover && $index === 0,
+                'sort_order' => $nextSortOrder + $index,
+            ]);
+        }
     }
 }

@@ -42,6 +42,8 @@ class ProjectRequest extends FormRequest
             'is_published' => ['boolean'],
             'show_on_home' => ['boolean'],
             'sort_order' => ['integer'],
+            'images' => ['nullable', 'array'],
+            'images.*' => ['image', 'max:5120'],
         ];
     }
 }

@@ -37,6 +37,8 @@ class ServiceRequest extends FormRequest
             'image' => ['nullable', 'image', 'max:5120'],
             'is_published' => ['boolean'],
             'sort_order' => ['integer'],
+            'images' => ['nullable', 'array'],
+            'images.*' => ['image', 'max:5120'],
         ];
     }
 }

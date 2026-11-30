@@ -1,7 +1,7 @@
 "use client";
 
 import { useActionState } from "react";
-import { TextField, TextAreaField, CheckboxField, FormError } from "@/components/admin/fields";
+import { TextField, TextAreaField, CheckboxField, FormError, FormSuccess } from "@/components/admin/fields";
 import SubmitButton from "@/components/admin/SubmitButton";
 import { updateFaqAction, type FaqFormState } from "../../actions";
 
@@ -13,7 +13,7 @@ type Faq = {
   sort_order: number;
 };
 
-const initialState: FaqFormState = { error: null };
+const initialState: FaqFormState = { error: null, success: null };
 
 export default function EditFaqForm({ faq }: { faq: Faq }) {
   const updateWithId = updateFaqAction.bind(null, faq.id);
@@ -27,6 +27,7 @@ export default function EditFaqForm({ faq }: { faq: Faq }) {
       <CheckboxField label="Published" name="is_published" defaultChecked={faq.is_published} />
 
       <FormError error={state.error} />
+      <FormSuccess message={state.success} />
 
       <SubmitButton>Save Changes</SubmitButton>
     </form>

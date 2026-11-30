@@ -36,6 +36,31 @@ export class AdminApiError extends Error {
   }
 }
 
+export function adminApiErrorMessage(error: unknown, fallback: string): string {
+  if (!(error instanceof AdminApiError)) return fallback;
+
+  const validationErrors = Object.entries(error.errors ?? {});
+  const failedFileUpload = validationErrors.some(([field, messages]) =>
+    (/^(images(?:\.\d+)?|image|cover_image)$/.test(field) && messages.some((message) => /failed to upload/i.test(message)))
+  );
+  if (failedFileUpload) {
+    const galleryError = validationErrors.some(([field]) => /^images(?:\.\d+)?$/.test(field));
+    return galleryError
+      ? "A gallery image could not be uploaded. Check that it is a valid image under 5 MB, choose it again, and save."
+      : "The image could not be uploaded. Check that it is a valid image under 5 MB, choose it again, and save.";
+  }
+
+  const imageSizeError = validationErrors.some(([field, messages]) =>
+    (/^(images(?:\.\d+)?|image|cover_image)$/.test(field) && messages.some((message) => /may not be greater than 5120 kilobytes/i.test(message)))
+  );
+  if (imageSizeError) return "Each image must be 5 MB or smaller. Choose a smaller image and save again.";
+
+  const validationMessages = validationErrors.flatMap(([, messages]) => messages);
+  if (validationMessages.length) return validationMessages[0];
+
+  return error.message || fallback;
+}
+
 export async function getAdminToken() {
   const store = await cookies();
   return store.get(ADMIN_TOKEN_COOKIE)?.value ?? null;

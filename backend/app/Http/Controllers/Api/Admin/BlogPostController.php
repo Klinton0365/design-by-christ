@@ -25,7 +25,11 @@ class BlogPostController extends Controller
         $data = $request->safe()->except('cover_image');
 
         if ($request->hasFile('cover_image')) {
-            $data['cover_image_path'] = $request->file('cover_image')->store('blog', 'public');
+            $path = $request->file('cover_image')->store('blog', 'public');
+            if (! $path) {
+                abort(500, 'The cover image could not be saved. Check the server upload storage and try again.');
+            }
+            $data['cover_image_path'] = $path;
         }
 
         $post = BlogPost::create($data);
@@ -43,10 +47,14 @@ class BlogPostController extends Controller
         $data = $request->safe()->except('cover_image');
 
         if ($request->hasFile('cover_image')) {
+            $path = $request->file('cover_image')->store('blog', 'public');
+            if (! $path) {
+                abort(500, 'The cover image could not be saved. Check the server upload storage and try again.');
+            }
             if ($blogPost->cover_image_path) {
                 Storage::disk('public')->delete($blogPost->cover_image_path);
             }
-            $data['cover_image_path'] = $request->file('cover_image')->store('blog', 'public');
+            $data['cover_image_path'] = $path;
         }
 
         $blogPost->update($data);

@@ -5,7 +5,6 @@ import ImageGallery from "./ImageGallery";
 import {
   deleteProjectImageAction,
   setCoverImageAction,
-  uploadProjectImagesAction,
 } from "../../actions";
 import { getProjectCategories } from "../../categories";
 
@@ -35,7 +34,6 @@ export default async function EditProjectPage({
     getProjectCategories(),
   ]);
 
-  const uploadAction = uploadProjectImagesAction.bind(null, slug);
   const setCoverAction = setCoverImageAction.bind(null, slug);
   const deleteAction = deleteProjectImageAction.bind(null, slug);
 
@@ -48,16 +46,15 @@ export default async function EditProjectPage({
         </Link>
       </div>
 
-      <EditProjectForm project={project} categories={categories} />
-
-      <hr className="border-border" />
-
       <ImageGallery
         images={project.images}
-        uploadAction={uploadAction}
         setCoverAction={setCoverAction}
         deleteAction={deleteAction}
       />
+
+      <hr className="border-border" />
+
+      <EditProjectForm project={project} categories={categories} />
     </div>
   );
 }

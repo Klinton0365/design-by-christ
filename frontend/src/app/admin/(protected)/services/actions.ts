@@ -1,10 +1,9 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { redirect } from "next/navigation";
-import { adminApiFetch, AdminApiError } from "@/lib/admin-api";
+import { adminApiFetch, adminApiErrorMessage } from "@/lib/admin-api";
 
-export type ServiceFormState = { error: string | null };
+export type ServiceFormState = { error: string | null; success: string | null };
 
 function buildPayload(formData: FormData) {
   const payload = new FormData();
@@ -19,6 +18,9 @@ function buildPayload(formData: FormData) {
   if (image instanceof File && image.size > 0) {
     payload.set("image", image);
   }
+  formData.getAll("images").forEach((file) => {
+    if (file instanceof File && file.size > 0) payload.append("images[]", file);
+  });
 
   return payload;
 }
@@ -27,24 +29,22 @@ export async function createServiceAction(
   _prevState: ServiceFormState,
   formData: FormData
 ): Promise<ServiceFormState> {
-  let slug: string;
-
   try {
-    const result = await adminApiFetch<{ data: { slug: string } }>("/api/admin/services", {
+    await adminApiFetch("/api/admin/services", {
       method: "POST",
       body: buildPayload(formData),
     });
-    slug = result.data.slug;
   } catch (err) {
     return {
-      error: err instanceof AdminApiError ? err.message : "Could not create the service.",
+      error: adminApiErrorMessage(err, "Could not create the service. Check the image type and size, then try again."),
+      success: null,
     };
   }
 
   revalidatePath("/admin/services");
   revalidatePath("/");
   revalidatePath("/services");
-  redirect(`/admin/services/${slug}/edit`);
+  return { error: null, success: "Service created successfully." };
 }
 
 export async function updateServiceAction(
@@ -62,7 +62,8 @@ export async function updateServiceAction(
     });
   } catch (err) {
     return {
-      error: err instanceof AdminApiError ? err.message : "Could not update the service.",
+      error: adminApiErrorMessage(err, "Could not update the service. Check the image type and size, then try again."),
+      success: null,
     };
   }
 
@@ -70,7 +71,7 @@ export async function updateServiceAction(
   revalidatePath(`/admin/services/${slug}/edit`);
   revalidatePath("/");
   revalidatePath("/services");
-  redirect("/admin/services");
+  return { error: null, success: "Service changes saved successfully." };
 }
 
 export async function deleteServiceAction(slug: string) {
@@ -78,34 +79,6 @@ export async function deleteServiceAction(slug: string) {
   revalidatePath("/admin/services");
   revalidatePath("/");
   revalidatePath("/services");
-}
-
-export async function uploadServiceImagesAction(
-  slug: string,
-  formData: FormData
-): Promise<{ error: string | null }> {
-  const payload = new FormData();
-  const files = formData.getAll("images").filter((f): f is File => f instanceof File && f.size > 0);
-  files.forEach((file) => payload.append("images[]", file));
-
-  try {
-    await adminApiFetch(`/api/admin/services/${slug}/images`, {
-      method: "POST",
-      body: payload,
-    });
-  } catch (err) {
-    return {
-      error:
-        err instanceof AdminApiError
-          ? err.message
-          : "Could not upload the image(s). Try smaller images or fewer at once.",
-    };
-  }
-
-  revalidatePath(`/admin/services/${slug}/edit`);
-  revalidatePath("/");
-  revalidatePath("/services");
-  return { error: null };
 }
 
 export async function deleteServiceImageAction(slug: string, imageId: number) {

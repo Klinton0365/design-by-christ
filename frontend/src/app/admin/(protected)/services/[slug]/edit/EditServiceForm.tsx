@@ -1,8 +1,9 @@
 "use client";
 
 import { useActionState } from "react";
-import { TextField, TextAreaField, CheckboxField, FormError } from "@/components/admin/fields";
+import { TextField, TextAreaField, CheckboxField, FormError, FormSuccess } from "@/components/admin/fields";
 import ImageField from "@/components/admin/ImageField";
+import GalleryImageField from "@/components/admin/GalleryImageField";
 import SubmitButton from "@/components/admin/SubmitButton";
 import { updateServiceAction, type ServiceFormState } from "../../actions";
 
@@ -16,7 +17,7 @@ type Service = {
   sort_order: number;
 };
 
-const initialState: ServiceFormState = { error: null };
+const initialState: ServiceFormState = { error: null, success: null };
 
 export default function EditServiceForm({ service }: { service: Service }) {
   const updateWithSlug = updateServiceAction.bind(null, service.slug);
@@ -29,10 +30,12 @@ export default function EditServiceForm({ service }: { service: Service }) {
       <TextField label="Summary (card blurb)" name="summary" defaultValue={service.summary} required />
       <TextAreaField label="Description" name="description" defaultValue={service.description} required rows={6} />
       <ImageField label="Image" name="image" defaultImageUrl={service.image_url} />
+      <GalleryImageField />
       <TextField label="Sort Order" name="sort_order" type="number" defaultValue={service.sort_order} />
       <CheckboxField label="Published" name="is_published" defaultChecked={service.is_published} />
 
       <FormError error={state.error} />
+      <FormSuccess message={state.success} />
 
       <SubmitButton>Save Changes</SubmitButton>
     </form>

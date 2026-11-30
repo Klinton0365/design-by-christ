@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 export default function ImageField({
   label,
@@ -12,9 +12,21 @@ export default function ImageField({
   defaultImageUrl?: string | null;
 }) {
   const [preview, setPreview] = useState<string | null>(defaultImageUrl ?? null);
+  const inputRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => () => {
+    if (preview?.startsWith("blob:")) URL.revokeObjectURL(preview);
+  }, [preview]);
+
+  useEffect(() => {
+    const form = inputRef.current?.form;
+    const resetPreview = () => setPreview(defaultImageUrl ?? null);
+    form?.addEventListener("reset", resetPreview);
+    return () => form?.removeEventListener("reset", resetPreview);
+  }, [defaultImageUrl]);
 
   return (
-    <label className="flex flex-col gap-2">
+    <div className="flex flex-col gap-3">
       <span className="font-body text-[14px] text-body">{label}</span>
       {preview && (
         // eslint-disable-next-line @next/next/no-img-element
@@ -25,15 +37,26 @@ export default function ImageField({
         />
       )}
       <input
+        ref={inputRef}
         type="file"
         name={name}
         accept="image/*"
+        className="sr-only"
         onChange={(e) => {
           const file = e.target.files?.[0];
           if (file) setPreview(URL.createObjectURL(file));
         }}
-        className="font-body text-[14px] text-body file:mr-4 file:rounded-xl file:border-0 file:bg-gold file:px-4 file:py-2 file:font-body file:text-[14px] file:font-semibold file:text-white"
       />
-    </label>
+      <button
+        type="button"
+        onClick={() => inputRef.current?.click()}
+        className="inline-flex w-fit items-center gap-2 rounded-xl border border-border bg-base px-4 py-3 font-body text-[14px] font-medium text-ivory transition-colors hover:border-gold hover:text-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+      >
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="h-5 w-5">
+          <path d="M12 16V4m0 0L7 9m5-5 5 5M5 14v5h14v-5" />
+        </svg>
+        {preview ? "Choose a different image" : "Choose image"}
+      </button>
+    </div>
   );
 }

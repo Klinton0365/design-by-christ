@@ -2,7 +2,7 @@ import Link from "next/link";
 import { adminApiFetch } from "@/lib/admin-api";
 import EditServiceForm from "./EditServiceForm";
 import ImageGallery from "./ImageGallery";
-import { deleteServiceImageAction, uploadServiceImagesAction } from "../../actions";
+import { deleteServiceImageAction } from "../../actions";
 
 type Service = {
   title: string;
@@ -23,7 +23,6 @@ export default async function EditServicePage({
   const { slug } = await params;
   const { data: service } = await adminApiFetch<{ data: Service }>(`/api/admin/services/${slug}`);
 
-  const uploadAction = uploadServiceImagesAction.bind(null, slug);
   const deleteAction = deleteServiceImageAction.bind(null, slug);
 
   return (
@@ -35,11 +34,11 @@ export default async function EditServicePage({
         </Link>
       </div>
 
-      <EditServiceForm service={service} />
+      <ImageGallery images={service.images} deleteAction={deleteAction} />
 
       <hr className="border-border" />
 
-      <ImageGallery images={service.images} uploadAction={uploadAction} deleteAction={deleteAction} />
+      <EditServiceForm service={service} />
     </div>
   );
 }

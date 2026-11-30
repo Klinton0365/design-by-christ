@@ -21,13 +21,18 @@ class ServiceController extends Controller
 
     public function store(ServiceRequest $request): ServiceResource
     {
-        $data = $request->safe()->except('image');
+        $data = $request->safe()->except(['image', 'images']);
 
         if ($request->hasFile('image')) {
-            $data['image_path'] = $request->file('image')->store('services', 'public');
+            $path = $request->file('image')->store('services', 'public');
+            if (! $path) {
+                abort(500, 'The service image could not be saved. Check the server upload storage and try again.');
+            }
+            $data['image_path'] = $path;
         }
 
         $service = Service::create($data);
+        $this->storeImages($request, $service);
 
         return new ServiceResource($service->refresh()->load('images'));
     }
@@ -39,16 +44,21 @@ class ServiceController extends Controller
 
     public function update(ServiceRequest $request, Service $service): ServiceResource
     {
-        $data = $request->safe()->except('image');
+        $data = $request->safe()->except(['image', 'images']);
 
         if ($request->hasFile('image')) {
+            $path = $request->file('image')->store('services', 'public');
+            if (! $path) {
+                abort(500, 'The service image could not be saved. Check the server upload storage and try again.');
+            }
             if ($service->image_path) {
                 Storage::disk('public')->delete($service->image_path);
             }
-            $data['image_path'] = $request->file('image')->store('services', 'public');
+            $data['image_path'] = $path;
         }
 
         $service->update($data);
+        $this->storeImages($request, $service);
 
         return new ServiceResource($service->refresh()->load('images'));
     }
@@ -66,5 +76,17 @@ class ServiceController extends Controller
         $service->delete();
 
         return response()->noContent();
+    }
+
+    private function storeImages(ServiceRequest $request, Service $service): void
+    {
+        $nextSortOrder = (int) $service->images()->max('sort_order') + 1;
+        foreach ($request->file('images', []) as $index => $file) {
+            $path = $file->store('services', 'public');
+            if (! $path) {
+                abort(500, 'A service gallery image could not be saved. Check the server upload storage and try again.');
+            }
+            $service->images()->create(['image_path' => $path, 'sort_order' => $nextSortOrder + $index]);
+        }
     }
 }

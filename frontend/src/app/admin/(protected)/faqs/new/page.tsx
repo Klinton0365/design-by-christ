@@ -2,11 +2,11 @@
 
 import { useActionState } from "react";
 import Link from "next/link";
-import { TextField, TextAreaField, CheckboxField, FormError } from "@/components/admin/fields";
+import { TextField, TextAreaField, CheckboxField, FormError, FormSuccess } from "@/components/admin/fields";
 import SubmitButton from "@/components/admin/SubmitButton";
 import { createFaqAction, type FaqFormState } from "../actions";
 
-const initialState: FaqFormState = { error: null };
+const initialState: FaqFormState = { error: null, success: null };
 
 export default function NewFaqPage() {
   const [state, formAction] = useActionState(createFaqAction, initialState);
@@ -27,6 +27,7 @@ export default function NewFaqPage() {
         <CheckboxField label="Published" name="is_published" defaultChecked />
 
         <FormError error={state.error} />
+        <FormSuccess message={state.success} />
 
         <SubmitButton>Create FAQ</SubmitButton>
       </form>

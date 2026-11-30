@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { adminApiFetch } from "@/lib/admin-api";
 import DeleteButton from "@/components/admin/DeleteButton";
+import EditButton from "@/components/admin/EditButton";
 import ToggleHomeButton from "@/components/admin/ToggleHomeButton";
 import { deleteProjectAction, toggleShowOnHomeAction } from "./actions";
 
@@ -85,13 +86,8 @@ export default async function AdminProjectsPage() {
                   </td>
                   <td className="px-5 py-4">
                     <div className="flex items-center gap-4">
-                      <Link
-                        href={`/admin/projects/${project.slug}/edit`}
-                        className="font-body text-[14px] text-gold hover:underline"
-                      >
-                        Edit
-                      </Link>
-                      <DeleteButton action={boundDelete} />
+                      <EditButton href={`/admin/projects/${project.slug}/edit`} label={project.title} />
+                      <DeleteButton action={boundDelete} itemLabel={project.title} confirmMessage={`Delete project “${project.title}”? This can't be undone.`} />
                     </div>
                   </td>
                 </tr>

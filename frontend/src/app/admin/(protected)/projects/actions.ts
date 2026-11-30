@@ -1,10 +1,9 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { redirect } from "next/navigation";
-import { adminApiFetch, AdminApiError } from "@/lib/admin-api";
+import { adminApiFetch, adminApiErrorMessage } from "@/lib/admin-api";
 
-export type ProjectFormState = { error: string | null };
+export type ProjectFormState = { error: string | null; success: string | null };
 
 function buildPayload(formData: FormData) {
   const payload = new FormData();
@@ -25,6 +24,9 @@ function buildPayload(formData: FormData) {
     .map((t) => t.trim())
     .filter(Boolean);
   tags.forEach((tag) => payload.append("tags[]", tag));
+  formData.getAll("images").forEach((file) => {
+    if (file instanceof File && file.size > 0) payload.append("images[]", file);
+  });
 
   return payload;
 }
@@ -33,24 +35,22 @@ export async function createProjectAction(
   _prevState: ProjectFormState,
   formData: FormData
 ): Promise<ProjectFormState> {
-  let slug: string;
-
   try {
-    const result = await adminApiFetch<{ data: { slug: string } }>("/api/admin/projects", {
+    await adminApiFetch("/api/admin/projects", {
       method: "POST",
       body: buildPayload(formData),
     });
-    slug = result.data.slug;
   } catch (err) {
     return {
-      error: err instanceof AdminApiError ? err.message : "Could not create the project.",
+      error: adminApiErrorMessage(err, "Could not create the project. Check the image type and size, then try again."),
+      success: null,
     };
   }
 
   revalidatePath("/admin/projects");
   revalidatePath("/");
   revalidatePath("/project");
-  redirect(`/admin/projects/${slug}/edit`);
+  return { error: null, success: "Project created successfully." };
 }
 
 export async function updateProjectAction(
@@ -68,7 +68,8 @@ export async function updateProjectAction(
     });
   } catch (err) {
     return {
-      error: err instanceof AdminApiError ? err.message : "Could not update the project.",
+      error: adminApiErrorMessage(err, "Could not update the project. Check the image type and size, then try again."),
+      success: null,
     };
   }
 
@@ -77,7 +78,7 @@ export async function updateProjectAction(
   revalidatePath("/");
   revalidatePath("/project");
   revalidatePath(`/project/${slug}`);
-  return { error: null };
+  return { error: null, success: "Project changes saved successfully." };
 }
 
 export async function deleteProjectAction(slug: string) {
@@ -98,35 +99,6 @@ export async function toggleShowOnHomeAction(slug: string, nextValue: boolean) {
   revalidatePath("/");
   revalidatePath("/project");
   revalidatePath(`/project/${slug}`);
-}
-
-export async function uploadProjectImagesAction(
-  slug: string,
-  formData: FormData
-): Promise<{ error: string | null }> {
-  const payload = new FormData();
-  const files = formData.getAll("images").filter((f): f is File => f instanceof File && f.size > 0);
-  files.forEach((file) => payload.append("images[]", file));
-
-  try {
-    await adminApiFetch(`/api/admin/projects/${slug}/images`, {
-      method: "POST",
-      body: payload,
-    });
-  } catch (err) {
-    return {
-      error:
-        err instanceof AdminApiError
-          ? err.message
-          : "Could not upload the image(s). Try smaller images or fewer at once.",
-    };
-  }
-
-  revalidatePath(`/admin/projects/${slug}/edit`);
-  revalidatePath("/");
-  revalidatePath("/project");
-  revalidatePath(`/project/${slug}`);
-  return { error: null };
 }
 
 export async function setCoverImageAction(slug: string, imageId: number) {

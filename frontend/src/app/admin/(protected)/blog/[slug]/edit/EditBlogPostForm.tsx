@@ -1,7 +1,7 @@
 "use client";
 
 import { useActionState } from "react";
-import { TextField, TextAreaField, CheckboxField, FormError } from "@/components/admin/fields";
+import { TextField, TextAreaField, CheckboxField, FormError, FormSuccess } from "@/components/admin/fields";
 import ImageField from "@/components/admin/ImageField";
 import SubmitButton from "@/components/admin/SubmitButton";
 import { updateBlogPostAction, type BlogPostFormState } from "../../actions";
@@ -21,7 +21,7 @@ type BlogPost = {
   published_at: string | null;
 };
 
-const initialState: BlogPostFormState = { error: null };
+const initialState: BlogPostFormState = { error: null, success: null };
 
 function toDatetimeLocal(iso: string | null) {
   if (!iso) return "";
@@ -57,6 +57,7 @@ export default function EditBlogPostForm({ post }: { post: BlogPost }) {
       <CheckboxField label="Show on Homepage" name="show_on_home" defaultChecked={post.show_on_home} />
 
       <FormError error={state.error} />
+      <FormSuccess message={state.success} />
 
       <SubmitButton>Save Changes</SubmitButton>
     </form>

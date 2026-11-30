@@ -2,12 +2,13 @@
 
 import { useActionState } from "react";
 import Link from "next/link";
-import { TextField, TextAreaField, CheckboxField, FormError } from "@/components/admin/fields";
+import { TextField, TextAreaField, CheckboxField, FormError, FormSuccess } from "@/components/admin/fields";
 import ImageField from "@/components/admin/ImageField";
+import GalleryImageField from "@/components/admin/GalleryImageField";
 import SubmitButton from "@/components/admin/SubmitButton";
 import { createServiceAction, type ServiceFormState } from "../actions";
 
-const initialState: ServiceFormState = { error: null };
+const initialState: ServiceFormState = { error: null, success: null };
 
 export default function NewServicePage() {
   const [state, formAction] = useActionState(createServiceAction, initialState);
@@ -27,17 +28,16 @@ export default function NewServicePage() {
         <TextField label="Summary (card blurb)" name="summary" required />
         <TextAreaField label="Description" name="description" required rows={6} />
         <ImageField label="Image" name="image" />
+        <GalleryImageField label="Gallery images" />
         <TextField label="Sort Order" name="sort_order" type="number" defaultValue={0} />
         <CheckboxField label="Published" name="is_published" defaultChecked />
 
         <FormError error={state.error} />
+        <FormSuccess message={state.success} />
 
         <SubmitButton>Create Service</SubmitButton>
       </form>
 
-      <p className="font-body text-[14px] text-body">
-        You&apos;ll be able to upload gallery images after creating the service.
-      </p>
     </div>
   );
 }

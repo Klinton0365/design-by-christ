@@ -1,9 +1,10 @@
 "use client";
 
 import { useActionState } from "react";
-import { TextField, TextAreaField, CheckboxField, FormError } from "@/components/admin/fields";
+import { TextField, TextAreaField, CheckboxField, FormError, FormSuccess } from "@/components/admin/fields";
 import CategoryField from "@/components/admin/CategoryField";
 import SubmitButton from "@/components/admin/SubmitButton";
+import GalleryImageField from "@/components/admin/GalleryImageField";
 import { updateProjectAction, type ProjectFormState } from "../../actions";
 
 type Project = {
@@ -20,7 +21,7 @@ type Project = {
   sort_order: number;
 };
 
-const initialState: ProjectFormState = { error: null };
+const initialState: ProjectFormState = { error: null, success: null };
 
 export default function EditProjectForm({
   project,
@@ -42,11 +43,13 @@ export default function EditProjectForm({
       <TextField label="Project Date" name="project_date" type="date" defaultValue={project.project_date} />
       <TextField label="External Link" name="external_link" type="url" defaultValue={project.external_link} />
       <TextAreaField label="Description" name="description" defaultValue={project.description} required rows={6} />
+      <GalleryImageField />
       <TextField label="Sort Order" name="sort_order" type="number" defaultValue={project.sort_order} />
       <CheckboxField label="Published" name="is_published" defaultChecked={project.is_published} />
       <CheckboxField label="Show on Homepage" name="show_on_home" defaultChecked={project.show_on_home} />
 
       <FormError error={state.error} />
+      <FormSuccess message={state.success} />
 
       <SubmitButton>Save Changes</SubmitButton>
     </form>

@@ -16,9 +16,6 @@ export default async function NewProjectPage() {
 
       <NewProjectForm categories={categories} />
 
-      <p className="font-body text-[14px] text-body">
-        You&apos;ll be able to upload gallery images after creating the project.
-      </p>
     </div>
   );
 }

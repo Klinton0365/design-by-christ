@@ -1,10 +1,9 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { redirect } from "next/navigation";
-import { adminApiFetch, AdminApiError } from "@/lib/admin-api";
+import { adminApiFetch, adminApiErrorMessage } from "@/lib/admin-api";
 
-export type BlogPostFormState = { error: string | null };
+export type BlogPostFormState = { error: string | null; success: string | null };
 
 function buildPayload(formData: FormData) {
   const payload = new FormData();
@@ -45,14 +44,15 @@ export async function createBlogPostAction(
     });
   } catch (err) {
     return {
-      error: err instanceof AdminApiError ? err.message : "Could not create the post.",
+      error: adminApiErrorMessage(err, "Could not create the post. Check the image type and size, then try again."),
+      success: null,
     };
   }
 
   revalidatePath("/admin/blog");
   revalidatePath("/blog");
   revalidatePath("/");
-  redirect("/admin/blog");
+  return { error: null, success: "Post created successfully." };
 }
 
 export async function updateBlogPostAction(
@@ -70,7 +70,8 @@ export async function updateBlogPostAction(
     });
   } catch (err) {
     return {
-      error: err instanceof AdminApiError ? err.message : "Could not update the post.",
+      error: adminApiErrorMessage(err, "Could not update the post. Check the image type and size, then try again."),
+      success: null,
     };
   }
 
@@ -78,7 +79,7 @@ export async function updateBlogPostAction(
   revalidatePath("/blog");
   revalidatePath(`/blog/${slug}`);
   revalidatePath("/");
-  redirect("/admin/blog");
+  return { error: null, success: "Post changes saved successfully." };
 }
 
 export async function deleteBlogPostAction(slug: string) {

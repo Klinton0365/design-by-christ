@@ -1,10 +1,9 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { redirect } from "next/navigation";
 import { adminApiFetch, AdminApiError } from "@/lib/admin-api";
 
-export type FaqFormState = { error: string | null };
+export type FaqFormState = { error: string | null; success: string | null };
 
 function buildPayload(formData: FormData) {
   return {
@@ -27,12 +26,13 @@ export async function createFaqAction(
   } catch (err) {
     return {
       error: err instanceof AdminApiError ? err.message : "Could not create the FAQ.",
+      success: null,
     };
   }
 
   revalidatePath("/admin/faqs");
   revalidatePath("/contact");
-  redirect("/admin/faqs");
+  return { error: null, success: "FAQ created successfully." };
 }
 
 export async function updateFaqAction(
@@ -48,12 +48,13 @@ export async function updateFaqAction(
   } catch (err) {
     return {
       error: err instanceof AdminApiError ? err.message : "Could not update the FAQ.",
+      success: null,
     };
   }
 
   revalidatePath("/admin/faqs");
   revalidatePath("/contact");
-  redirect("/admin/faqs");
+  return { error: null, success: "FAQ changes saved successfully." };
 }
 
 export async function deleteFaqAction(id: number) {

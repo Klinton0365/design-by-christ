@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { adminApiFetch } from "@/lib/admin-api";
 import DeleteButton from "@/components/admin/DeleteButton";
+import EditButton from "@/components/admin/EditButton";
 import { deleteServiceAction } from "./actions";
 
 type Service = {
@@ -8,6 +9,7 @@ type Service = {
   title: string;
   slug: string;
   summary: string;
+  image_url: string | null;
   is_published: boolean;
   sort_order: number;
 };
@@ -36,6 +38,7 @@ export default async function AdminServicesPage() {
         <table className="w-full min-w-[700px] text-left">
           <thead>
             <tr className="border-b border-border font-body text-[14px] uppercase tracking-wide text-body">
+              <th className="px-5 py-4">Image</th>
               <th className="px-5 py-4">Title</th>
               <th className="px-5 py-4">Published</th>
               <th className="px-5 py-4">Order</th>
@@ -47,6 +50,14 @@ export default async function AdminServicesPage() {
               const boundDelete = deleteServiceAction.bind(null, service.slug);
               return (
                 <tr key={service.id} className="border-b border-border last:border-0">
+                  <td className="px-5 py-4">
+                    {service.image_url ? (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img src={service.image_url} alt="" className="h-[48px] w-[64px] rounded-lg object-cover" />
+                    ) : (
+                      <span className="flex h-[48px] w-[64px] items-center justify-center rounded-lg bg-base font-body text-[12px] text-body">None</span>
+                    )}
+                  </td>
                   <td className="px-5 py-4 font-body text-[16px] text-ivory">
                     {service.title}
                   </td>
@@ -58,13 +69,8 @@ export default async function AdminServicesPage() {
                   </td>
                   <td className="px-5 py-4">
                     <div className="flex items-center gap-4">
-                      <Link
-                        href={`/admin/services/${service.slug}/edit`}
-                        className="font-body text-[14px] text-gold hover:underline"
-                      >
-                        Edit
-                      </Link>
-                      <DeleteButton action={boundDelete} />
+                      <EditButton href={`/admin/services/${service.slug}/edit`} label={service.title} />
+                      <DeleteButton action={boundDelete} itemLabel={service.title} confirmMessage={`Delete service “${service.title}”? This can't be undone.`} />
                     </div>
                   </td>
                 </tr>

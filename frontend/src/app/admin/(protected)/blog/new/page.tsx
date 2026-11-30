@@ -2,12 +2,12 @@
 
 import { useActionState } from "react";
 import Link from "next/link";
-import { TextField, TextAreaField, CheckboxField, FormError } from "@/components/admin/fields";
+import { TextField, TextAreaField, CheckboxField, FormError, FormSuccess } from "@/components/admin/fields";
 import ImageField from "@/components/admin/ImageField";
 import SubmitButton from "@/components/admin/SubmitButton";
 import { createBlogPostAction, type BlogPostFormState } from "../actions";
 
-const initialState: BlogPostFormState = { error: null };
+const initialState: BlogPostFormState = { error: null, success: null };
 
 export default function NewBlogPostPage() {
   const [state, formAction] = useActionState(createBlogPostAction, initialState);
@@ -36,6 +36,7 @@ export default function NewBlogPostPage() {
         <CheckboxField label="Show on Homepage" name="show_on_home" />
 
         <FormError error={state.error} />
+        <FormSuccess message={state.success} />
 
         <SubmitButton>Create Post</SubmitButton>
       </form>

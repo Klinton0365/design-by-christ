@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { adminApiFetch } from "@/lib/admin-api";
 import DeleteButton from "@/components/admin/DeleteButton";
+import EditButton from "@/components/admin/EditButton";
 import ToggleHomeButton from "@/components/admin/ToggleHomeButton";
 import { deleteBlogPostAction, toggleShowOnHomeAction } from "./actions";
 
@@ -9,6 +10,7 @@ type BlogPost = {
   title: string;
   slug: string;
   author_name: string;
+  cover_image_url: string | null;
   is_published: boolean;
   show_on_home: boolean;
   published_at: string | null;
@@ -43,6 +45,7 @@ export default async function AdminBlogPage() {
         <table className="w-full min-w-[700px] text-left">
           <thead>
             <tr className="border-b border-border font-body text-[14px] uppercase tracking-wide text-body">
+              <th className="px-5 py-4">Image</th>
               <th className="px-5 py-4">Title</th>
               <th className="px-5 py-4">Author</th>
               <th className="px-5 py-4">Published</th>
@@ -56,6 +59,14 @@ export default async function AdminBlogPage() {
               const boundDelete = deleteBlogPostAction.bind(null, post.slug);
               return (
                 <tr key={post.id} className="border-b border-border last:border-0">
+                  <td className="px-5 py-4">
+                    {post.cover_image_url ? (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img src={post.cover_image_url} alt="" className="h-[48px] w-[64px] rounded-lg object-cover" />
+                    ) : (
+                      <span className="flex h-[48px] w-[64px] items-center justify-center rounded-lg bg-base font-body text-[12px] text-body">None</span>
+                    )}
+                  </td>
                   <td className="px-5 py-4 font-body text-[16px] text-ivory">{post.title}</td>
                   <td className="px-5 py-4 font-body text-[15px] text-body">{post.author_name}</td>
                   <td className="px-5 py-4 font-body text-[15px] text-body">
@@ -73,13 +84,8 @@ export default async function AdminBlogPage() {
                   </td>
                   <td className="px-5 py-4">
                     <div className="flex items-center gap-4">
-                      <Link
-                        href={`/admin/blog/${post.slug}/edit`}
-                        className="font-body text-[14px] text-gold hover:underline"
-                      >
-                        Edit
-                      </Link>
-                      <DeleteButton action={boundDelete} />
+                      <EditButton href={`/admin/blog/${post.slug}/edit`} label={post.title} />
+                      <DeleteButton action={boundDelete} itemLabel={post.title} confirmMessage={`Delete post “${post.title}”? This can't be undone.`} />
                     </div>
                   </td>
                 </tr>

@@ -24,3 +24,30 @@ export function resolveApiBaseUrl(): string {
     return fallback;
   }
 }
+
+export function normalizeApiMediaUrls<T>(value: T, apiBaseUrl: string): T {
+  if (Array.isArray(value)) {
+    return value.map((item) => normalizeApiMediaUrls(item, apiBaseUrl)) as T;
+  }
+
+  if (!value || typeof value !== "object") return value;
+
+  const normalized = Object.fromEntries(
+    Object.entries(value).map(([key, item]) => {
+      if ((key === "image_url" || key === "cover_image_url") && typeof item === "string") {
+        try {
+          const imageUrl = new URL(item);
+          if (["localhost", "127.0.0.1", "::1"].includes(imageUrl.hostname)) {
+            return [key, `${apiBaseUrl}${imageUrl.pathname}${imageUrl.search}${imageUrl.hash}`];
+          }
+        } catch {
+          // Leave non-absolute or malformed values unchanged.
+        }
+      }
+
+      return [key, normalizeApiMediaUrls(item, apiBaseUrl)];
+    })
+  );
+
+  return normalized as T;
+}

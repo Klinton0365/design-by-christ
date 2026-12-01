@@ -1,7 +1,7 @@
 import "server-only";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
-import { resolveApiBaseUrl } from "@/lib/api-url";
+import { normalizeApiMediaUrls, resolveApiBaseUrl } from "@/lib/api-url";
 
 const API_URL = resolveApiBaseUrl();
 
@@ -70,7 +70,7 @@ export async function adminApiFetch<T>(path: string, init?: RequestInit): Promis
     throw new AdminApiError(body?.message ?? "Request failed.", res.status, body?.errors);
   }
 
-  return body as T;
+  return normalizeApiMediaUrls(body as T, API_URL);
 }
 
 export type AdminUser = { id: number; name: string; email: string };

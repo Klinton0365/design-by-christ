@@ -1,4 +1,4 @@
-import { resolveApiBaseUrl } from "@/lib/api-url";
+import { normalizeApiMediaUrls, resolveApiBaseUrl } from "@/lib/api-url";
 
 const API_URL = resolveApiBaseUrl();
 
@@ -34,7 +34,7 @@ async function apiFetch<T>(path: string, init?: RequestInit): Promise<T> {
     );
   }
 
-  return body as T;
+  return normalizeApiMediaUrls(body as T, API_URL);
 }
 
 export type LeadSource = "contact_simple" | "contact_full" | "enquiry_modal";

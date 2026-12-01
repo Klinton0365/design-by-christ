@@ -2,9 +2,9 @@
 
 namespace App\Http\Resources;
 
+use App\Support\PublicAssetUrl;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
-use Illuminate\Support\Facades\Storage;
 
 class ServiceImageResource extends JsonResource
 {
@@ -17,7 +17,7 @@ class ServiceImageResource extends JsonResource
     {
         return [
             'id' => $this->id,
-            'image_url' => Storage::disk('public')->url($this->image_path),
+            'image_url' => PublicAssetUrl::fromRequest($request, $this->image_path),
             'sort_order' => $this->sort_order,
         ];
     }

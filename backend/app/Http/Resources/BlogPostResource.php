@@ -2,9 +2,9 @@
 
 namespace App\Http\Resources;
 
+use App\Support\PublicAssetUrl;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
-use Illuminate\Support\Facades\Storage;
 
 class BlogPostResource extends JsonResource
 {
@@ -22,7 +22,7 @@ class BlogPostResource extends JsonResource
             'excerpt' => $this->excerpt,
             'body' => $this->body,
             'cover_image_url' => $this->cover_image_path
-                ? Storage::disk('public')->url($this->cover_image_path)
+                ? PublicAssetUrl::fromRequest($request, $this->cover_image_path)
                 : null,
             'tags' => $this->tags ?? [],
             'author_name' => $this->author_name,

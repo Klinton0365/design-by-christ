@@ -24,7 +24,9 @@ return [
         'https://peru-stork-905599.hostingersite.com',
     ],
 
-    'allowed_origins_patterns' => [],
+    'allowed_origins_patterns' => [
+        '#^https://[a-z0-9-]+\.vercel\.app$#i',
+    ],
 
     'allowed_headers' => ['*'],
 

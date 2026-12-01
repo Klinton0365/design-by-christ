@@ -2,10 +2,10 @@
 
 namespace App\Http\Resources;
 
+use App\Support\PublicAssetUrl;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 use Illuminate\Support\Collection;
-use Illuminate\Support\Facades\Storage;
 
 class ProjectResource extends JsonResource
 {
@@ -35,7 +35,7 @@ class ProjectResource extends JsonResource
             'show_on_home' => $this->show_on_home,
             'sort_order' => $this->sort_order,
             'cover_image_url' => $coverImage
-                ? Storage::disk('public')->url($coverImage->image_path)
+                ? PublicAssetUrl::fromRequest($request, $coverImage->image_path)
                 : null,
             'images' => ProjectImageResource::collection($images),
             'created_at' => $this->created_at?->toIso8601String(),

@@ -78,7 +78,7 @@ export default function Modal({
         aria-modal="true"
         aria-labelledby={labelledBy}
         tabIndex={-1}
-        className="glow-gold-lg relative max-h-[90vh] w-full max-w-[480px] overflow-y-auto rounded-[30px] border border-border bg-surface p-8 outline-none sm:p-10"
+        className="glow-gold-lg relative max-h-[90dvh] w-full max-w-[480px] overflow-y-auto rounded-[22px] border border-border bg-surface p-5 outline-none sm:max-h-[90vh] sm:rounded-[30px] sm:p-8 lg:p-10"
       >
         <button
           type="button"

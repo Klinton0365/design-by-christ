@@ -6,9 +6,9 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
   const services = await getServices();
 
   return (
-    <div className="flex min-h-full flex-1 flex-col">
+    <div className="flex min-h-full min-w-0 w-full flex-1 flex-col">
       <Header />
-      <main className="flex-1">{children}</main>
+      <main className="min-w-0 flex-1">{children}</main>
       <Footer services={services} />
     </div>
   );

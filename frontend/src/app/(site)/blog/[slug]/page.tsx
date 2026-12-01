@@ -47,11 +47,11 @@ export default async function BlogDetailsPage({
     <>
       <PageBanner title={post.title} breadcrumb={`Home / Blog / ${post.title}`} />
 
-      <section className="mx-auto max-w-[1200px] px-6 py-20">
-        <div className="flex flex-col gap-14 lg:flex-row lg:gap-14">
-          <article className="flex flex-1 flex-col gap-12">
-            <div className="flex flex-col gap-6">
-              <AnimatedText as="h2" className="font-heading text-[36px] text-ivory sm:text-[50px]">
+      <section className="mx-auto max-w-[1200px] px-4 py-12 sm:px-6 sm:py-16 lg:py-20">
+        <div className="flex min-w-0 flex-col gap-10 lg:flex-row lg:gap-14">
+          <article className="flex min-w-0 flex-1 flex-col gap-8 sm:gap-12">
+            <div className="flex min-w-0 flex-col gap-5 sm:gap-6">
+              <AnimatedText as="h2" className="break-words font-heading text-[clamp(2rem,6vw,3.125rem)] text-ivory">
                 {post.title}
               </AnimatedText>
               <div className="flex flex-wrap items-center gap-3 font-body text-[16px] text-body">
@@ -64,7 +64,7 @@ export default async function BlogDetailsPage({
                   key={i}
                   as="p"
                   delay={i * 0.05}
-                  className="font-body text-[18px] leading-relaxed text-body sm:text-[22px]"
+                  className="break-words font-body text-[16px] leading-relaxed text-body sm:text-[20px] lg:text-[22px]"
                 >
                   {paragraph}
                 </AnimatedText>
@@ -72,7 +72,7 @@ export default async function BlogDetailsPage({
             </div>
 
             {post.cover_image_url && (
-              <div className="relative h-[280px] w-full overflow-hidden rounded-[50px] bg-placeholder sm:h-[365px]">
+              <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[24px] bg-placeholder sm:rounded-[36px] lg:aspect-[16/8]">
                 <Image
                   src={post.cover_image_url}
                   alt={post.title}
@@ -89,7 +89,7 @@ export default async function BlogDetailsPage({
                 {post.tags.map((tag, i) => (
                   <span
                     key={tag}
-                    className={`rounded-[10px] px-6 py-3 font-body text-[18px] ${
+                    className={`max-w-full break-words rounded-[10px] px-4 py-2.5 font-body text-[14px] sm:px-6 sm:py-3 sm:text-[17px] ${
                       i === 0 ? "bg-dark text-white" : "bg-cream text-ivory"
                     }`}
                   >

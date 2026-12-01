@@ -4,12 +4,12 @@ import AnimatedText from "@/components/AnimatedText";
 
 export default function AboutUs() {
   return (
-    <section className="mx-auto max-w-[1200px] px-6 py-20 sm:py-28">
-      <div className="flex flex-col items-center gap-14 sm:flex-row sm:items-stretch sm:gap-16">
-        <div className="flex w-full flex-col items-start gap-8 sm:max-w-[460px] sm:justify-center">
+    <section className="mx-auto max-w-[1200px] px-4 py-14 sm:px-6 sm:py-20 lg:py-28">
+      <div className="flex flex-col items-center gap-9 sm:gap-12 lg:flex-row lg:items-stretch lg:gap-16">
+        <div className="flex min-w-0 w-full flex-col items-start gap-6 sm:max-w-[460px] sm:gap-8 sm:justify-center">
           <AnimatedText
             as="h2"
-            className="font-heading text-[36px] leading-tight text-ivory sm:text-[48px]"
+            className="font-heading text-[clamp(2rem,6vw,3rem)] leading-tight text-ivory"
           >
             We Create The Art Of Stylish Living Stylishly
           </AnimatedText>
@@ -47,7 +47,7 @@ export default function AboutUs() {
           </Button>
         </div>
 
-        <div className="relative h-[460px] w-full overflow-hidden rounded-[40px] rounded-tl-[160px] bg-placeholder sm:h-[560px] sm:rounded-tl-[220px] lg:rounded-tl-[280px]">
+        <div className="relative h-[320px] w-full overflow-hidden rounded-[30px] rounded-tl-[100px] bg-placeholder sm:h-[420px] sm:rounded-[40px] sm:rounded-tl-[170px] lg:h-[560px] lg:rounded-tl-[280px]">
           <Image
             src="/img/about/living-room.jpg"
             alt="Bright, elegant living room designed by Design By Chris"

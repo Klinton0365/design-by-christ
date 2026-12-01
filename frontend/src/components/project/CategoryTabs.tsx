@@ -14,7 +14,7 @@ export default function CategoryTabs({
   const tabs = [{ label: "All", value: null }, ...categories.map((cat) => ({ label: cat, value: cat }))];
 
   return (
-    <div className="mx-auto flex w-full max-w-[880px] flex-wrap items-center justify-center gap-2 rounded-full border border-border bg-surface p-2 sm:gap-3">
+    <div className="mx-auto flex w-full max-w-[880px] flex-wrap items-center justify-center gap-1.5 rounded-[24px] border border-border bg-surface p-2 sm:gap-3 sm:rounded-full">
       {tabs.map((tab) => {
         const isActive = active === tab.value;
         return (
@@ -22,7 +22,7 @@ export default function CategoryTabs({
             key={tab.label}
             type="button"
             onClick={() => onSelect(tab.value)}
-            className={`relative rounded-full px-6 py-3 font-body text-[16px] font-semibold tracking-wide transition-colors sm:text-[18px] ${
+            className={`relative rounded-full px-4 py-2.5 font-body text-[14px] font-semibold tracking-wide transition-colors sm:px-6 sm:py-3 sm:text-[18px] ${
               isActive ? "text-white" : "text-body hover:text-gold"
             }`}
           >

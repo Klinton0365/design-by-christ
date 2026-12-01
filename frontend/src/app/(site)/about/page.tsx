@@ -40,8 +40,8 @@ export default function AboutPage() {
 
       {/* <TeamStrip /> */}
 
-      <section className="mx-auto flex max-w-[800px] flex-col items-center gap-14 px-6 py-20 text-center">
-        <AnimatedText as="h2" className="font-heading text-[36px] text-ivory sm:text-[50px]">
+      <section className="mx-auto flex max-w-[800px] flex-col items-center gap-9 px-4 py-12 text-center sm:gap-14 sm:px-6 sm:py-16 lg:py-20">
+        <AnimatedText as="h2" className="font-heading text-[clamp(2rem,6vw,3.125rem)] leading-tight text-ivory">
           Creative project? Let&apos;s have a productive talk.
         </AnimatedText>
         <ContactForm />

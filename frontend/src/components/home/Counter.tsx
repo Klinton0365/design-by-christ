@@ -10,9 +10,9 @@ const stats = [
 export default function Counter() {
   return (
     <section className="bg-cream py-16">
-      <div className="mx-auto flex max-w-[1100px] flex-wrap items-start justify-center gap-x-16 gap-y-10 px-6">
+      <div className="mx-auto grid max-w-[1100px] grid-cols-2 justify-items-center gap-x-4 gap-y-8 px-4 sm:gap-x-10 sm:px-6 lg:grid-cols-4 lg:gap-x-8">
         {stats.map((s, i) => (
-          <div key={s.label} className="flex items-start gap-16">
+          <div key={s.label} className="flex min-w-0 items-center justify-center">
             <div className="flex flex-col items-center gap-4">
               <CountUp
                 from={0}
@@ -20,15 +20,12 @@ export default function Counter() {
                 duration={1.5}
                 delay={i * 0.1}
                 separator=","
-                className="font-heading text-[64px] leading-none text-gold sm:text-[85px]"
+                className="font-heading text-[clamp(2.5rem,10vw,5.3rem)] leading-none text-gold"
               />
-              <span className="font-body text-[16px] text-body sm:text-[18px]">
+              <span className="text-center font-body text-[13px] text-body sm:text-[16px] lg:text-[18px]">
                 {s.label}
               </span>
             </div>
-            {i < stats.length - 1 && (
-              <span className="mt-[18px] hidden h-[36px] w-px rotate-90 bg-gold sm:block" />
-            )}
           </div>
         ))}
       </div>

@@ -28,12 +28,12 @@ export default function ClientLogos() {
   const loop = [...logos, ...logos];
 
   return (
-    <section className="border-y border-divider bg-surface/40 py-12 sm:py-16">
-      <div className="mx-auto max-w-[1200px] px-6">
-        <div className="flex flex-col items-center gap-8 xl:flex-row xl:items-center xl:gap-16">
+    <section className="border-y border-divider bg-surface/40 py-10 sm:py-16">
+      <div className="mx-auto max-w-[1200px] px-4 sm:px-6">
+        <div className="flex flex-col items-center gap-6 sm:gap-8 xl:flex-row xl:items-center xl:gap-16">
           <AnimatedText
             as="h2"
-            className="shrink-0 text-center font-heading text-[28px] text-ivory xl:text-left xl:text-[32px]"
+            className="shrink-0 text-center font-heading text-[24px] text-ivory sm:text-[28px] xl:text-left xl:text-[32px]"
           >
             Trusted By Homeowners &amp; Studios
           </AnimatedText>

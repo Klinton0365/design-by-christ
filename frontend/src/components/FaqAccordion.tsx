@@ -21,11 +21,11 @@ export default function FaqAccordion({
   const [openIndex, setOpenIndex] = useState<number>(defaultOpen);
 
   const image = (
-    <div className="h-[400px] w-full rounded-[40px] bg-placeholder sm:h-[678px] sm:w-[555px]" />
+    <div className="aspect-[4/3] w-full rounded-[28px] bg-placeholder sm:rounded-[40px] lg:aspect-[5/6] lg:w-[min(46%,555px)]" />
   );
 
   const list = (
-    <div className="flex w-full flex-col gap-5">
+    <div className="flex min-w-0 w-full flex-col gap-5 lg:w-auto lg:flex-1">
       {items.map((item, i) => {
         const isOpen = i === openIndex;
         return (
@@ -36,7 +36,7 @@ export default function FaqAccordion({
               className="flex w-full items-center justify-between gap-4 text-left"
             >
               <span
-                className={`font-heading text-[22px] sm:text-[25px] ${
+                className={`min-w-0 break-words font-heading text-[19px] sm:text-[23px] ${
                   isOpen ? "text-gold" : "text-ivory"
                 }`}
               >
@@ -69,12 +69,12 @@ export default function FaqAccordion({
   );
 
   return (
-    <section className="mx-auto max-w-[1200px] px-6 py-14">
+    <section className="mx-auto max-w-[1200px] px-4 py-10 sm:px-6 sm:py-14">
       <div className="flex flex-col items-center gap-12">
-        <AnimatedText as="h2" className="font-heading text-[36px] text-ivory sm:text-[50px]">
+        <AnimatedText as="h2" className="text-center font-heading text-[clamp(2rem,6vw,3.125rem)] text-ivory">
           {heading}
         </AnimatedText>
-        <div className="flex w-full flex-col items-center gap-10 sm:flex-row sm:items-start sm:gap-[60px]">
+        <div className="flex w-full flex-col items-center gap-8 lg:flex-row lg:items-start lg:gap-[60px]">
           {!showImage ? (
             <div className="mx-auto w-full max-w-[760px]">{list}</div>
           ) : imageSide === "left" ? (

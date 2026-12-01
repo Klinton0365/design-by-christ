@@ -12,7 +12,7 @@ export default function PageBanner({
 }) {
   return (
     <section>
-      <div className="relative h-[280px] overflow-hidden sm:h-[356px]">
+      <div className="relative h-[240px] overflow-hidden sm:h-[320px] lg:h-[356px]">
         {image ? (
           <>
             <Image src={image} alt="" fill sizes="100vw" priority className="object-cover" />
@@ -22,11 +22,11 @@ export default function PageBanner({
           <div className="h-full w-full bg-gradient-to-br from-gold-light via-gold to-gold-deep" />
         )}
       </div>
-      <div className="glow-gold relative z-10 mx-auto -mt-[95px] w-[90%] max-w-[504px] rounded-[37px] bg-surface px-8 py-10 text-center sm:-mt-[110px]">
-        <AnimatedText as="h1" className="font-heading text-[36px] text-ivory sm:text-[50px]">
+      <div className="glow-gold relative z-10 mx-auto -mt-[72px] w-[calc(100%-2rem)] max-w-[504px] rounded-[26px] bg-surface px-5 py-7 text-center sm:-mt-[100px] sm:rounded-[37px] sm:px-8 sm:py-10">
+        <AnimatedText as="h1" className="break-words font-heading text-[clamp(1.8rem,7vw,3.125rem)] leading-tight text-ivory">
           {title}
         </AnimatedText>
-        <AnimatedText as="p" className="mt-2 font-body text-[18px] text-body sm:text-[22px]">
+        <AnimatedText as="p" className="mt-2 break-words font-body text-[14px] text-body sm:text-[18px] lg:text-[22px]">
           {breadcrumb}
         </AnimatedText>
       </div>

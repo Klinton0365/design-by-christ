@@ -99,7 +99,23 @@ export function ExpandableGallery({ images, className = "" }: ExpandableGalleryP
 
   return (
     <div className={className}>
-      <div className="flex h-[380px] w-full gap-2 sm:h-[520px]">
+      <div className="grid grid-cols-2 gap-3 sm:hidden">
+        {images.map((image, index) => (
+          <button
+            key={`${image.title ?? "item"}-${index}`}
+            type="button"
+            disabled={!image.src}
+            onClick={() => openImage(index)}
+            className="relative aspect-[4/3] min-w-0 overflow-hidden rounded-2xl bg-placeholder text-left disabled:cursor-default"
+          >
+            {image.src && <Image src={image.src} alt={image.title ?? `Gallery image ${index + 1}`} fill sizes="50vw" className="object-cover" />}
+            <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/15 to-transparent" />
+            {image.title && <div className="absolute inset-x-0 bottom-0 p-3"><p className="line-clamp-2 font-heading text-[17px] leading-snug text-white">{image.title}</p>{image.summary && <p className="mt-1 line-clamp-2 font-body text-[11px] leading-relaxed text-white/80">{image.summary}</p>}</div>}
+          </button>
+        ))}
+      </div>
+
+      <div className="hidden h-[420px] w-full gap-2 sm:flex lg:h-[520px]">
         {images.map((image, index) => (
           <motion.div
             key={`${image.title ?? "item"}-${index}`}
@@ -133,8 +149,8 @@ export function ExpandableGallery({ images, className = "" }: ExpandableGalleryP
             {image.title && (
               <>
                 <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/80 via-black/40 to-transparent" />
-                <div className="pointer-events-none absolute inset-x-0 bottom-0 p-6">
-                  <p className="font-heading text-[22px] text-white [text-wrap:balance]">
+                <div className="pointer-events-none absolute inset-x-0 bottom-0 p-3 lg:p-6">
+                  <p className="font-heading text-[18px] text-white [text-wrap:balance] lg:text-[22px]">
                     {image.title}
                   </p>
                   <AnimatePresence>
@@ -187,14 +203,14 @@ export function ExpandableGallery({ images, className = "" }: ExpandableGalleryP
             )}
 
             <motion.div
-              className="relative max-h-[85vh] max-w-5xl"
+              className="relative max-h-[85dvh] max-w-[calc(100vw-2rem)] sm:max-h-[85vh] sm:max-w-5xl"
               onClick={(e) => e.stopPropagation()}
             >
               <motion.img
                 key={selectedIndex}
                 src={selected.src}
                 alt={selected.title ?? `Gallery image ${(selectedIndex ?? 0) + 1}`}
-                className="max-h-[85vh] max-w-5xl rounded-[20px] object-contain"
+                className="max-h-[85dvh] max-w-[calc(100vw-2rem)] rounded-[20px] object-contain sm:max-h-[85vh] sm:max-w-5xl"
                 initial={{ opacity: 0, scale: 0.9 }}
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.9 }}

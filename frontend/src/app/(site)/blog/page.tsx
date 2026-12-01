@@ -30,33 +30,33 @@ export default async function BlogPage({
     <>
       <PageBanner title="Articles & News" breadcrumb="Home / Blog" image="/img/about/living-room.jpg" />
 
-      <section className="mx-auto max-w-[1200px] px-6 py-20">
+      <section className="mx-auto max-w-[1200px] px-4 py-12 sm:px-6 sm:py-16 lg:py-20">
         {featured && (
           <>
-            <AnimatedText as="h2" className="font-heading text-[36px] text-ivory sm:text-[50px]">
+            <AnimatedText as="h2" className="font-heading text-[clamp(2rem,6vw,3.125rem)] text-ivory">
               Latest Post
             </AnimatedText>
             <Link
               href={`/blog/${featured.slug}`}
-              className="mt-7 flex flex-col gap-8 rounded-[62px] border border-border p-6 sm:flex-row sm:items-center"
+              className="mt-6 flex min-w-0 flex-col gap-5 rounded-[30px] border border-border p-4 sm:rounded-[44px] sm:p-5 lg:mt-7 lg:flex-row lg:items-center lg:gap-8 lg:rounded-[62px] lg:p-6"
             >
-              <div className="relative h-[280px] w-full overflow-hidden rounded-[50px] bg-placeholder sm:h-[478px] sm:w-[569px]">
+              <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[22px] bg-placeholder sm:rounded-[32px] lg:aspect-[5/4] lg:w-[48%] lg:shrink-0 lg:rounded-[42px]">
                 {featured.cover_image_url && (
                   <Image
                     src={featured.cover_image_url}
                     alt={featured.title}
                     fill
-                    sizes="(min-width: 640px) 569px, 100vw"
+                    sizes="(min-width: 1024px) 48vw, 100vw"
                     className="object-cover"
                   />
                 )}
               </div>
-              <div className="flex flex-1 flex-col gap-8">
-                <div className="flex flex-col gap-5">
-                  <AnimatedText as="h3" className="font-heading text-[25px] text-ivory">
+              <div className="flex min-w-0 flex-1 flex-col gap-5 sm:gap-7">
+                <div className="flex flex-col gap-4 sm:gap-5">
+                  <AnimatedText as="h3" className="break-words font-heading text-[22px] text-ivory sm:text-[25px]">
                     {featured.title}
                   </AnimatedText>
-                  <AnimatedText as="p" className="font-body text-[18px] leading-relaxed text-body sm:text-[22px]">
+                  <AnimatedText as="p" className="font-body text-[16px] leading-relaxed text-body sm:text-[20px] lg:text-[22px]">
                     {featured.excerpt}
                   </AnimatedText>
                 </div>
@@ -68,32 +68,32 @@ export default async function BlogPage({
           </>
         )}
 
-        <AnimatedText as="h2" className="mt-24 font-heading text-[36px] text-ivory sm:text-[50px]">
+        <AnimatedText as="h2" className="mt-16 font-heading text-[clamp(2rem,6vw,3.125rem)] text-ivory sm:mt-24">
           Articles &amp; News
         </AnimatedText>
 
         {rest.length > 0 ? (
-          <div className="mt-10 grid grid-cols-1 gap-7 sm:grid-cols-3">
+          <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3">
             {rest.map((post, i) => (
               <Link
                 key={post.id}
                 href={`/blog/${post.slug}`}
-                className={`flex flex-col gap-5 rounded-[62px] border border-border p-5 ${
+                className={`flex min-w-0 flex-col gap-5 rounded-[30px] border border-border p-4 sm:rounded-[48px] sm:p-5 ${
                   i % 3 === 1 ? "bg-cream" : "bg-surface"
                 }`}
               >
-                <div className="relative h-[290px] w-full overflow-hidden rounded-[45px] bg-placeholder-light">
+                <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[22px] bg-placeholder-light sm:rounded-[36px]">
                   {post.cover_image_url && (
                     <Image
                       src={post.cover_image_url}
                       alt={post.title}
                       fill
-                      sizes="(min-width: 640px) 33vw, 100vw"
+                      sizes="(min-width: 1280px) 33vw, (min-width: 768px) 50vw, 100vw"
                       className="object-cover"
                     />
                   )}
                   {post.tags[0] && (
-                    <span className="absolute left-5 top-[228px] rounded-tr-lg rounded-bl-lg rounded-tl-lg bg-surface px-3 py-2 font-body text-[16px] text-body">
+                    <span className="absolute bottom-0 left-4 rounded-tr-lg rounded-bl-lg rounded-tl-lg bg-surface px-3 py-2 font-body text-[13px] text-body sm:left-5 sm:text-[16px]">
                       {post.tags[0]}
                     </span>
                   )}

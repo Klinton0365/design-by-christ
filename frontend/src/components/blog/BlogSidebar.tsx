@@ -12,12 +12,12 @@ export default async function BlogSidebar({ currentSlug }: { currentSlug?: strin
   const tags = Array.from(new Set(posts.flatMap((p) => p.tags)));
 
   return (
-    <aside className="flex w-full max-w-[345px] flex-col gap-12">
-      <div className="rounded-[20px] bg-cream px-8 py-8">
+    <aside className="flex min-w-0 w-full flex-col gap-8 lg:max-w-[345px] lg:gap-12">
+      <div className="rounded-[20px] bg-cream px-5 py-5 sm:px-8 sm:py-8">
         <input
           type="search"
           placeholder="Search"
-          className="w-full border-0 bg-transparent font-body text-[22px] text-gold placeholder:text-gold focus:outline-none"
+          className="w-full min-w-0 border-0 bg-transparent font-body text-[18px] text-gold placeholder:text-gold focus:outline-none sm:text-[22px]"
         />
       </div>
 
@@ -31,7 +31,7 @@ export default async function BlogSidebar({ currentSlug }: { currentSlug?: strin
                 href={`/blog/${post.slug}`}
                 className="flex flex-col gap-4 border-b border-gold pb-6 last:border-0"
               >
-                <p className="max-w-[200px] font-heading text-[20px] leading-snug text-ivory">
+                <p className="max-w-full break-words font-heading text-[18px] leading-snug text-ivory sm:text-[20px]">
                   {post.title}
                 </p>
                 <span className="font-body text-[16px] text-body">
@@ -44,9 +44,9 @@ export default async function BlogSidebar({ currentSlug }: { currentSlug?: strin
       )}
 
       {tags.length > 0 && (
-        <div className="flex flex-col gap-4 rounded-[20px] bg-cream px-8 py-7">
+        <div className="flex flex-col gap-4 rounded-[20px] bg-cream px-5 py-6 sm:px-8 sm:py-7">
           <h3 className="font-heading text-[25px] text-ivory">Categories</h3>
-          <ul className="flex flex-col font-body text-[22px] leading-[3] text-body">
+              <ul className="flex flex-col font-body text-[17px] leading-[2.4] text-body sm:text-[20px] sm:leading-[2.6]">
             {tags.map((tag) => (
               <li key={tag} className="border-b border-gold/40 last:border-0">
                 {tag}
@@ -63,7 +63,7 @@ export default async function BlogSidebar({ currentSlug }: { currentSlug?: strin
             {tags.map((tag, i) => (
               <span
                 key={tag}
-                className={`rounded-[10px] px-6 py-2.5 font-body text-[18px] ${
+                className={`max-w-full break-words rounded-[10px] px-4 py-2.5 font-body text-[14px] sm:px-6 sm:text-[17px] ${
                   i === 0 ? "bg-dark text-white" : "bg-cream text-ivory"
                 }`}
               >

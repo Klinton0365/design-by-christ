@@ -14,9 +14,9 @@ export default async function BlogPreview() {
   if (posts.length === 0) return null;
 
   return (
-    <section className="mx-auto max-w-[1200px] px-6 py-16">
+    <section className="mx-auto max-w-[1200px] px-4 py-12 sm:px-6 sm:py-16">
       <div className="flex flex-col items-center gap-3 text-center">
-        <AnimatedText as="h2" className="font-heading text-[36px] text-ivory sm:text-[50px]">
+        <AnimatedText as="h2" className="font-heading text-[clamp(2rem,6vw,3.125rem)] text-ivory">
           Articles &amp; News
         </AnimatedText>
         <AnimatedText
@@ -27,16 +27,16 @@ export default async function BlogPreview() {
         </AnimatedText>
       </div>
 
-      <div className="mt-14 grid grid-cols-1 gap-7 sm:grid-cols-3">
+      <div className="mt-10 grid grid-cols-1 gap-6 md:mt-14 md:grid-cols-2 xl:grid-cols-3">
         {posts.map((post, i) => (
           <Link
             key={post.id}
             href={`/blog/${post.slug}`}
-            className={`flex flex-col gap-5 rounded-[62px] border border-border p-5 ${
+            className={`flex min-w-0 flex-col gap-5 rounded-[32px] border border-border p-4 sm:rounded-[48px] sm:p-5 ${
               i === 1 ? "bg-cream" : "bg-surface"
             }`}
           >
-            <div className="relative h-[290px] w-full overflow-hidden rounded-[45px] bg-placeholder-light">
+            <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[24px] bg-placeholder-light sm:rounded-[36px]">
               {post.cover_image_url && (
                 <Image
                   src={post.cover_image_url}
@@ -47,7 +47,7 @@ export default async function BlogPreview() {
                 />
               )}
               {post.tags[0] && (
-                <span className="absolute left-5 top-[228px] rounded-tr-lg rounded-bl-lg rounded-tl-lg bg-surface px-3 py-2 font-body text-[16px] text-body">
+                  <span className="absolute bottom-0 left-4 rounded-tr-lg rounded-bl-lg rounded-tl-lg bg-surface px-3 py-2 font-body text-[13px] text-body sm:left-5 sm:text-[16px]">
                   {post.tags[0]}
                 </span>
               )}
@@ -64,7 +64,7 @@ export default async function BlogPreview() {
                 <span className="font-body text-[16px] text-body">
                   {formatDate(post.published_at ?? post.created_at)}
                 </span>
-                <div className="flex h-[52px] w-[52px] items-center justify-center rounded-full bg-cream">
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-cream sm:h-[52px] sm:w-[52px]">
                   <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none">
                     <path
                       d="M5 12h14M13 6l6 6-6 6"

@@ -20,11 +20,11 @@ const testimonials = [
 
 export default function Testimonials() {
   return (
-    <section className="mx-auto max-w-[1200px] px-6 py-16">
-      <div className="rounded-[70px] bg-cream px-6 py-16 sm:px-16">
+    <section className="mx-auto max-w-[1200px] px-4 py-12 sm:px-6 sm:py-16">
+      <div className="rounded-[32px] bg-cream px-5 py-12 sm:rounded-[50px] sm:px-10 sm:py-16 lg:rounded-[70px] lg:px-16">
         <AnimatedText
           as="h2"
-          className="mx-auto max-w-[550px] text-center font-heading text-[36px] leading-tight text-ivory sm:text-[50px]"
+          className="mx-auto max-w-[550px] text-center font-heading text-[clamp(2rem,6vw,3.125rem)] leading-tight text-ivory"
         >
           What People Think About Us
         </AnimatedText>

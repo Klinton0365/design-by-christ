@@ -14,6 +14,7 @@ type ButtonProps = {
 );
 
 const REDUCED_MOTION_QUERY = "(prefers-reduced-motion: reduce)";
+const FINE_POINTER_QUERY = "(hover: hover) and (pointer: fine)";
 
 function subscribeReducedMotion(callback: () => void) {
   const mq = window.matchMedia(REDUCED_MOTION_QUERY);
@@ -26,6 +27,20 @@ function getReducedMotionSnapshot() {
 }
 
 function getReducedMotionServerSnapshot() {
+  return false;
+}
+
+function subscribeFinePointer(callback: () => void) {
+  const mq = window.matchMedia(FINE_POINTER_QUERY);
+  mq.addEventListener("change", callback);
+  return () => mq.removeEventListener("change", callback);
+}
+
+function getFinePointerSnapshot() {
+  return window.matchMedia(FINE_POINTER_QUERY).matches;
+}
+
+function getFinePointerServerSnapshot() {
   return false;
 }
 
@@ -280,8 +295,9 @@ export default function Button({
   const elRef = useRef<HTMLAnchorElement & HTMLButtonElement>(null);
   const fxRef = useRef<HTMLSpanElement>(null);
   const reducedMotion = useReducedMotion();
+  const supportsHover = useSyncExternalStore(subscribeFinePointer, getFinePointerSnapshot, getFinePointerServerSnapshot);
 
-  useSpecularShine(elRef, fxRef, SHINE_BY_VARIANT[variant], !reducedMotion);
+  useSpecularShine(elRef, fxRef, SHINE_BY_VARIANT[variant], !reducedMotion && supportsHover);
 
   // Tinted toward --color-dark (always near-black, in both the light and
   // dark site themes) rather than white — a white tint only reads as glass
@@ -293,7 +309,7 @@ export default function Button({
       ? "border border-white/10 bg-dark/70 backdrop-blur-xl"
       : "border border-white/25 bg-dark/60 backdrop-blur-xl";
   const iconColor = variant === "dark" ? "text-gold" : "text-white";
-  const classes = `relative inline-flex items-center justify-center gap-2.5 rounded-[18px] ${bg} px-9 py-6 font-body text-[18px] font-semibold tracking-wide text-white glow-gold transition-opacity hover:opacity-90 ${className}`;
+  const classes = `relative inline-flex max-w-full items-center justify-center gap-2 rounded-[16px] ${bg} px-5 py-4 font-body text-[15px] font-semibold tracking-wide text-white glow-gold transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-base sm:gap-2.5 sm:rounded-[18px] sm:px-9 sm:py-6 sm:text-[18px] ${className}`;
 
   const fx = <span ref={fxRef} aria-hidden className="pointer-events-none absolute -inset-5 z-0" />;
 
@@ -311,7 +327,7 @@ export default function Button({
     </span>
   );
 
-  const label = <span className="relative z-10">{children}</span>;
+  const label = <span className="relative z-10 min-w-0 break-words text-center">{children}</span>;
 
   if (href) {
     return (

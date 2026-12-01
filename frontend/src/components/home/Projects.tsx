@@ -9,9 +9,9 @@ export default async function Projects() {
   if (projects.length === 0) return null;
 
   return (
-    <section className="mx-auto max-w-[1200px] px-6 py-16">
+    <section className="mx-auto max-w-[1200px] px-4 py-12 sm:px-6 sm:py-16">
       <div className="flex flex-col items-center gap-3 text-center">
-        <AnimatedText as="h2" className="font-heading text-[36px] text-ivory sm:text-[50px]">
+        <AnimatedText as="h2" className="font-heading text-[clamp(2rem,6vw,3.125rem)] text-ivory">
           Follow Our Projects
         </AnimatedText>
         <AnimatedText
@@ -22,10 +22,10 @@ export default async function Projects() {
         </AnimatedText>
       </div>
 
-      <div className="mt-14 grid grid-cols-1 gap-8 sm:grid-cols-2">
+      <div className="mt-10 grid grid-cols-1 gap-8 md:mt-14 md:grid-cols-2">
         {projects.map((project, i) => (
           <Link key={project.id} href={`/project/${project.slug}`} className="flex flex-col gap-6">
-            <div className="relative h-[350px] w-full overflow-hidden rounded-[40px] bg-placeholder">
+            <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[28px] bg-placeholder sm:rounded-[40px]">
               {project.cover_image_url && (
                 <Image
                   src={project.cover_image_url}
@@ -45,7 +45,7 @@ export default async function Projects() {
                   {project.category}
                 </AnimatedText>
               </div>
-              <div className="flex h-[70px] w-[70px] shrink-0 items-center justify-center rounded-full bg-cream">
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-cream sm:h-[60px] sm:w-[60px] lg:h-[70px] lg:w-[70px]">
                 <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none">
                   <path
                     d="M5 12h14M13 6l6 6-6 6"

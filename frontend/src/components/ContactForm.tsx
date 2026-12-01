@@ -28,7 +28,7 @@ function Field({
         value={value}
         onChange={(e) => onChange(e.target.value)}
         required={required}
-        className="border-0 border-b border-gold/40 bg-transparent pb-3 font-body text-[20px] text-body placeholder:text-body focus:outline-none sm:text-[22px]"
+        className="min-w-0 border-0 border-b border-gold/40 bg-transparent pb-3 font-body text-[16px] text-body placeholder:text-body focus:outline-none sm:text-[20px]"
       />
     </label>
   );
@@ -36,8 +36,10 @@ function Field({
 
 export default function ContactForm({
   variant = "simple",
+  className = "",
 }: {
   variant?: "simple" | "full";
+  className?: string;
 }) {
   const pathname = usePathname();
   const [name, setName] = useState("");
@@ -78,13 +80,13 @@ export default function ContactForm({
   }
 
   return (
-    <form className="flex w-full max-w-[800px] flex-col gap-10" onSubmit={handleSubmit}>
-      <div className="grid grid-cols-1 gap-10 sm:grid-cols-2">
+    <form className={`flex w-full max-w-[800px] flex-col gap-7 sm:gap-10 ${className}`} onSubmit={handleSubmit}>
+      <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 sm:gap-10">
         <Field label="Name" value={name} onChange={setName} required />
         <Field label="Email" type="email" value={email} onChange={setEmail} required />
       </div>
       {variant === "full" && (
-        <div className="grid grid-cols-1 gap-10 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 sm:gap-10">
           <Field label="Subject" value={subject} onChange={setSubject} />
           <Field label="Phone" type="tel" value={phone} onChange={setPhone} />
         </div>
@@ -93,7 +95,7 @@ export default function ContactForm({
       <button
         type="submit"
         disabled={status === "pending"}
-        className="inline-flex w-fit items-center justify-center gap-2.5 self-start rounded-[18px] bg-dark px-9 py-6 font-body text-[18px] font-semibold text-white glow-gold transition-opacity hover:opacity-90 disabled:opacity-60"
+        className="inline-flex w-full items-center justify-center gap-2.5 self-start rounded-[16px] bg-dark px-6 py-4 font-body text-[16px] font-semibold text-white glow-gold transition-opacity hover:opacity-90 disabled:opacity-60 sm:w-fit sm:rounded-[18px] sm:px-9 sm:py-6 sm:text-[18px]"
       >
         {status === "pending" ? "Sending…" : "Send Now"}
         <span aria-hidden className="inline-flex h-[15px] w-[15px] shrink-0 text-gold">

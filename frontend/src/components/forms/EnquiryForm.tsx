@@ -78,9 +78,9 @@ export default function EnquiryForm({
   }
 
   return (
-    <div className="flex flex-col gap-6">
-      <div className="flex flex-col gap-2">
-        <h3 id="enquiry-modal-title" className="font-heading text-[28px] text-ivory">
+    <div className="flex min-w-0 flex-col gap-5 sm:gap-6">
+      <div className="flex min-w-0 flex-col gap-2">
+        <h3 id="enquiry-modal-title" className="break-words font-heading text-[24px] leading-tight text-ivory sm:text-[28px]">
           {heading}
         </h3>
         <AnimatedText as="p" className="font-body text-[16px] leading-relaxed text-body">
@@ -89,7 +89,7 @@ export default function EnquiryForm({
         </AnimatedText>
       </div>
 
-      <form onSubmit={handleSubmit} className="flex flex-col gap-7">
+      <form onSubmit={handleSubmit} className="flex min-w-0 flex-col gap-6 sm:gap-7">
         <label className="flex flex-col gap-1">
           <span className="sr-only">Name</span>
           <input
@@ -120,7 +120,7 @@ export default function EnquiryForm({
             value={projectType}
             onChange={(e) => setProjectType(e.target.value)}
             required
-            className="appearance-none border-0 border-b border-gold/40 bg-transparent pb-3 font-body text-[18px] text-body focus:outline-none"
+            className="w-full appearance-none border-0 border-b border-gold/40 bg-transparent pb-3 pr-7 font-body text-[15px] text-body focus:outline-none sm:text-[18px]"
           >
             <option value="" disabled>
               What are you looking to do?
@@ -155,7 +155,7 @@ export default function EnquiryForm({
         <button
           type="submit"
           disabled={status === "pending"}
-          className="mt-2 inline-flex w-full items-center justify-center gap-2.5 rounded-[18px] bg-gold px-9 py-5 font-body text-[18px] font-semibold tracking-wide text-white glow-gold transition-opacity hover:opacity-90 disabled:opacity-60"
+          className="mt-2 inline-flex w-full items-center justify-center gap-2.5 rounded-[16px] bg-gold px-5 py-4 font-body text-[15px] font-semibold tracking-wide text-white glow-gold transition-opacity hover:opacity-90 disabled:opacity-60 sm:rounded-[18px] sm:px-9 sm:py-5 sm:text-[18px]"
         >
           {status === "pending" ? "Sending…" : "Send My Enquiry"}
         </button>

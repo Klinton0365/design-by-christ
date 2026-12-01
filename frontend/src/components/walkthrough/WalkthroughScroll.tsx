@@ -13,7 +13,23 @@ import {
 } from "framer-motion";
 
 const TOTAL_FRAMES = 151;
+const MOBILE_FRAME_COUNT = 61;
 const frameSrc = (i: number) => `/frames/walk_${String(i).padStart(4, "0")}.webp`;
+const MOBILE_QUERY = "(max-width: 767px)";
+
+function subscribeMobile(callback: () => void) {
+  const media = window.matchMedia(MOBILE_QUERY);
+  media.addEventListener("change", callback);
+  return () => media.removeEventListener("change", callback);
+}
+
+function getMobileSnapshot() {
+  return window.matchMedia(MOBILE_QUERY).matches;
+}
+
+function getMobileServerSnapshot() {
+  return true;
+}
 
 const REDUCED_MOTION_QUERY = "(prefers-reduced-motion: reduce)";
 
@@ -51,6 +67,8 @@ export default function WalkthroughScroll() {
   const [enquiryOpen, setEnquiryOpen] = useState(false);
 
   const reducedMotion = useReducedMotion();
+  const isMobile = useSyncExternalStore(subscribeMobile, getMobileSnapshot, getMobileServerSnapshot);
+  const playbackFrameCount = isMobile ? MOBILE_FRAME_COUNT : TOTAL_FRAMES;
 
   const { scrollYProgress } = useScroll({
     target: containerRef,
@@ -71,7 +89,8 @@ export default function WalkthroughScroll() {
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const maxDpr = window.matchMedia(MOBILE_QUERY).matches ? 1.5 : 2;
+    const dpr = Math.min(window.devicePixelRatio || 1, maxDpr);
     const cssWidth = canvas.clientWidth;
     const cssHeight = canvas.clientHeight;
 
@@ -95,25 +114,28 @@ export default function WalkthroughScroll() {
   // Preload every frame; draw frame 0 as soon as it lands so the canvas
   // never sits empty behind the loader.
   useEffect(() => {
+    if (reducedMotion) return;
+
     let cancelled = false;
     let loadedCount = 0;
-    const images: HTMLImageElement[] = new Array(TOTAL_FRAMES);
+    const images: HTMLImageElement[] = new Array(playbackFrameCount);
 
-    for (let i = 0; i < TOTAL_FRAMES; i++) {
+    for (let i = 0; i < playbackFrameCount; i++) {
       const img = new Image();
-      img.src = frameSrc(i + 1);
+      const sourceFrame = Math.round((i / Math.max(playbackFrameCount - 1, 1)) * (TOTAL_FRAMES - 1)) + 1;
+      img.src = frameSrc(sourceFrame);
       img.onload = () => {
         if (cancelled) return;
         loadedCount += 1;
-        setLoadProgress(Math.round((loadedCount / TOTAL_FRAMES) * 100));
+        setLoadProgress(Math.round((loadedCount / playbackFrameCount) * 100));
         if (i === 0) drawFrame(0);
-        if (loadedCount === TOTAL_FRAMES) setLoaded(true);
+        if (loadedCount === playbackFrameCount) setLoaded(true);
       };
       img.onerror = () => {
         if (cancelled) return;
         loadedCount += 1;
-        setLoadProgress(Math.round((loadedCount / TOTAL_FRAMES) * 100));
-        if (loadedCount === TOTAL_FRAMES) setLoaded(true);
+        setLoadProgress(Math.round((loadedCount / playbackFrameCount) * 100));
+        if (loadedCount === playbackFrameCount) setLoaded(true);
       };
       images[i] = img;
     }
@@ -122,7 +144,7 @@ export default function WalkthroughScroll() {
     return () => {
       cancelled = true;
     };
-  }, [drawFrame]);
+  }, [drawFrame, playbackFrameCount, reducedMotion]);
 
   // Resize handling — keep the canvas sharp and redraw the current frame.
   useEffect(() => {
@@ -137,8 +159,8 @@ export default function WalkthroughScroll() {
   useMotionValueEvent(smoothProgress, "change", (latest) => {
     if (!loaded || reducedMotion) return;
     const index = Math.min(
-      TOTAL_FRAMES - 1,
-      Math.max(0, Math.round(latest * (TOTAL_FRAMES - 1)))
+      playbackFrameCount - 1,
+      Math.max(0, Math.round(latest * (playbackFrameCount - 1)))
     );
     if (index !== currentFrameRef.current) {
       currentFrameRef.current = index;
@@ -180,7 +202,7 @@ export default function WalkthroughScroll() {
   }
 
   return (
-    <div ref={containerRef} className="relative h-[500vh] w-full bg-base">
+    <div ref={containerRef} className="relative h-[400svh] w-full bg-base sm:h-[500vh]">
       {/* Slim scroll progress bar */}
       <motion.div
         aria-hidden
@@ -188,7 +210,7 @@ export default function WalkthroughScroll() {
         className="fixed left-0 top-0 z-50 h-[2px] w-full origin-left bg-gold"
       />
 
-      <div className="sticky top-0 h-screen w-full overflow-hidden">
+      <div className="sticky top-0 h-[100svh] w-full overflow-hidden">
         <canvas
           ref={canvasRef}
           className="absolute inset-0 h-full w-full"
@@ -308,7 +330,7 @@ function ReducedMotionFallback() {
 
   return (
     <div className="flex flex-col bg-base">
-      <div className="relative h-[70vh] w-full overflow-hidden">
+      <div className="relative h-[70svh] w-full overflow-hidden">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={frameSrc(1)}
@@ -335,7 +357,7 @@ function ReducedMotionFallback() {
         </p>
       </div>
 
-      <div className="relative h-[70vh] w-full overflow-hidden">
+      <div className="relative h-[70svh] w-full overflow-hidden">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={frameSrc(TOTAL_FRAMES)}

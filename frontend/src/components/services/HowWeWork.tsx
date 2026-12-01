@@ -62,10 +62,10 @@ export default function HowWeWork() {
   const reducedMotion = useReducedMotion();
 
   return (
-    <section className="mx-auto max-w-[1200px] px-6 py-14">
-      <div className="rounded-[70px] bg-cream px-6 py-20 sm:px-16">
+    <section className="mx-auto max-w-[1200px] px-4 py-10 sm:px-6 sm:py-14">
+      <div className="rounded-[32px] bg-cream px-5 py-12 sm:rounded-[50px] sm:px-10 sm:py-16 lg:rounded-[70px] lg:px-16 lg:py-20">
         <div className="mx-auto flex max-w-[800px] flex-col items-center gap-3 text-center">
-          <AnimatedText as="h2" className="font-heading text-[36px] text-ivory sm:text-[50px]">
+          <AnimatedText as="h2" className="font-heading text-[clamp(2rem,6vw,3.125rem)] text-ivory">
             How We Work
           </AnimatedText>
           <AnimatedText as="p" className="font-body text-[18px] leading-relaxed text-body sm:text-[22px]">
@@ -74,7 +74,7 @@ export default function HowWeWork() {
           </AnimatedText>
         </div>
 
-        <div className="mt-16 flex flex-col gap-14">
+        <div className="mt-10 flex flex-col gap-10 sm:mt-14 lg:mt-16 lg:gap-14">
           {steps.map((step, i) => {
             const fromLeft = i % 2 === 0;
 
@@ -86,7 +86,7 @@ export default function HowWeWork() {
                   viewport: VIEWPORT,
                   transition: { duration: 0.7, ease: "easeOut" },
                 })}
-                className="relative h-[300px] w-full overflow-hidden rounded-[80px] bg-placeholder sm:h-[453px] sm:w-[453px]"
+                className="relative aspect-[4/3] w-full max-w-[453px] overflow-hidden rounded-[34px] bg-placeholder sm:rounded-[56px] lg:aspect-square lg:rounded-[80px]"
               >
                 <Image
                   src={step.image}
@@ -99,7 +99,7 @@ export default function HowWeWork() {
             );
 
             const text = (
-              <div className="flex flex-1 flex-col items-start gap-8">
+              <div className="flex min-w-0 flex-1 flex-col items-start gap-5 sm:gap-8">
                 <motion.span
                   {...(!reducedMotion && {
                     initial: { opacity: 0, y: 40 },
@@ -107,7 +107,7 @@ export default function HowWeWork() {
                     viewport: VIEWPORT,
                     transition: { duration: 0.6, delay: 0.1, ease: "easeOut" },
                   })}
-                  className="font-heading text-[80px] leading-none text-gold sm:text-[120px]"
+                  className="font-heading text-[64px] leading-none text-gold sm:text-[90px] lg:text-[120px]"
                 >
                   {step.number}
                 </motion.span>
@@ -133,7 +133,7 @@ export default function HowWeWork() {
             return (
               <div
                 key={step.number}
-                className="flex flex-col items-center gap-8 sm:flex-row sm:gap-12"
+                className="flex flex-col items-center gap-6 sm:gap-8 lg:flex-row lg:gap-12"
               >
                 {fromLeft ? (
                   <>

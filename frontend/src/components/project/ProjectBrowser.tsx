@@ -51,13 +51,13 @@ export default function ProjectBrowser({
       <CategoryTabs categories={categories} active={category} onSelect={(cat) => load(cat, 1)} />
 
       <div
-        className={`mt-16 grid grid-cols-1 gap-x-6 gap-y-14 transition-opacity duration-300 sm:grid-cols-2 ${
+        className={`mt-10 grid grid-cols-1 gap-x-6 gap-y-10 transition-opacity duration-300 md:mt-16 md:grid-cols-2 md:gap-y-14 ${
           isPending ? "opacity-50" : "opacity-100"
         }`}
       >
         {projects.map((project, i) => (
           <Link key={project.id} href={`/project/${project.slug}`} className="flex flex-col gap-6">
-            <div className="relative h-[350px] w-full overflow-hidden bg-placeholder sm:h-[522px]">
+            <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[20px] bg-placeholder sm:rounded-[30px]">
               {project.cover_image_url && (
                 <Image
                   src={project.cover_image_url}
@@ -68,16 +68,16 @@ export default function ProjectBrowser({
                 />
               )}
             </div>
-            <div className="flex items-center justify-between">
+            <div className="flex min-w-0 items-center justify-between gap-3">
               <div>
-                <AnimatedText as="h3" delay={i * 0.1} className="font-heading text-[25px] text-ivory">
+                <AnimatedText as="h3" delay={i * 0.1} className="break-words font-heading text-[20px] text-ivory sm:text-[25px]">
                   {project.title}
                 </AnimatedText>
-                <AnimatedText as="p" delay={i * 0.1} className="font-body text-[22px] text-body">
+                <AnimatedText as="p" delay={i * 0.1} className="font-body text-[16px] text-body sm:text-[20px]">
                   {project.category}
                 </AnimatedText>
               </div>
-              <div className="flex h-[70px] w-[70px] shrink-0 items-center justify-center rounded-full bg-cream">
+              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-cream sm:h-[60px] sm:w-[60px] lg:h-[70px] lg:w-[70px]">
                 <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none">
                   <path
                     d="M5 12h14M13 6l6 6-6 6"

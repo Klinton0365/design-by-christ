@@ -15,12 +15,12 @@ export default function Footer({ services }: { services: Service[] }) {
   if (pathname?.startsWith("/walkthrough")) return null;
 
   return (
-    <footer className="bg-surface pb-9 pt-24">
-      <div className="mx-auto flex max-w-[1200px] flex-col gap-8 px-6">
-        <div className="flex flex-col flex-wrap gap-16 sm:flex-row sm:justify-between">
-          <div className="flex max-w-[393px] flex-col gap-[18px]">
+    <footer className="bg-surface pb-7 pt-14 sm:pb-9 sm:pt-20 lg:pt-24">
+      <div className="mx-auto flex max-w-[1200px] flex-col gap-8 px-4 sm:px-6">
+        <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 sm:gap-12 lg:grid-cols-4 lg:gap-10">
+          <div className="flex max-w-[393px] flex-col gap-[18px] sm:col-span-2 lg:col-span-1">
             <Logo />
-            <p className="font-body text-[18px] leading-relaxed text-body">
+            <p className="font-body text-[15px] leading-relaxed text-body sm:text-[17px]">
               Designing spaces, defining stories — timeless interiors crafted
               with intention.
             </p>
@@ -29,7 +29,7 @@ export default function Footer({ services }: { services: Service[] }) {
 
           <div className="flex flex-col gap-[9px]">
             <h3 className="font-heading text-[25px] text-ivory">Quick Links</h3>
-            <ul className="font-body text-[18px] leading-[2.6] text-body">
+            <ul className="font-body text-[15px] leading-[2.2] text-body sm:text-[17px]">
               {pageLinks.map((l) => (
                 <li key={l.label}>
                   <Link href={l.href} className="hover:text-gold">
@@ -42,7 +42,7 @@ export default function Footer({ services }: { services: Service[] }) {
 
           <div className="flex flex-col gap-[9px]">
             <h3 className="font-heading text-[25px] text-ivory">Services</h3>
-            <ul className="font-body text-[18px] leading-[2.6] text-body">
+            <ul className="font-body text-[15px] leading-[2.2] text-body sm:text-[17px]">
               {services.map((service) => (
                 <li key={service.id}>
                   <Link href="/services" className="hover:text-gold">
@@ -53,9 +53,9 @@ export default function Footer({ services }: { services: Service[] }) {
             </ul>
           </div>
 
-          <div className="flex flex-col gap-[26px]">
+          <div className="flex min-w-0 flex-col gap-5 sm:col-span-2 lg:col-span-1 lg:gap-[26px]">
             <h3 className="font-heading text-[25px] text-ivory">Contact</h3>
-            <p className="font-body text-[18px] leading-relaxed text-body">
+            <p className="break-words font-body text-[15px] leading-relaxed text-body sm:text-[17px]">
               55 East Birchwood Ave.
               <br />
               Brooklyn, New York 11201
@@ -69,8 +69,8 @@ export default function Footer({ services }: { services: Service[] }) {
 
         <hr className="border-t border-divider" />
 
-        <div className="flex flex-col-reverse items-center justify-center gap-6 sm:flex-row sm:justify-between">
-          <p className="font-body text-[16px] text-body">
+        <div className="flex flex-col-reverse items-center justify-center gap-5 sm:flex-row sm:justify-between">
+          <p className="text-center font-body text-[13px] text-body sm:text-left sm:text-[15px]">
             Copyright &copy; Design By Chris {new Date().getFullYear()}
           </p>
 

@@ -26,7 +26,7 @@ export default function Pagination({
   };
 
   const renderControl = (page: number, label: string, ariaLabel?: string) => {
-    const className = `flex h-[52px] w-[52px] items-center justify-center rounded-full font-body text-[16px] font-medium text-ivory ${
+    const className = `flex h-10 w-10 shrink-0 items-center justify-center rounded-full font-body text-[14px] font-medium text-ivory transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold sm:h-[52px] sm:w-[52px] sm:text-[16px] ${
       page === active ? "bg-cream" : "border border-gold"
     }`;
     const content =
@@ -74,7 +74,7 @@ export default function Pagination({
   };
 
   return (
-    <div className="mt-16 flex items-center justify-center gap-5">
+    <div className="mt-12 flex flex-wrap items-center justify-center gap-2 sm:mt-16 sm:gap-4">
       {Array.from({ length: totalPages }, (_, i) => i + 1).map((p) =>
         renderControl(p, String(p).padStart(2, "0"))
       )}

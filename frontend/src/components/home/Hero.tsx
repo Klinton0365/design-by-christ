@@ -82,7 +82,7 @@ export default function Hero() {
   }, [reducedMotion]);
 
   return (
-    <section ref={rootRef} className="relative h-[100svh] min-h-[640px] w-full overflow-hidden bg-base">
+    <section ref={rootRef} className="relative h-[100svh] min-h-[560px] w-full overflow-hidden bg-base sm:min-h-[640px]">
       <div data-parallax-layers className="absolute inset-0">
         <div data-parallax-layer="photo" className="absolute inset-0">
           <Image

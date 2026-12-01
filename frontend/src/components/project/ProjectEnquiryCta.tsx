@@ -10,12 +10,12 @@ export default function ProjectEnquiryCta({ projectTitle }: { projectTitle: stri
   const [open, setOpen] = useState(false);
 
   return (
-    <div className="glow-gold mt-14 flex flex-col items-center gap-8 rounded-[70px] bg-dark px-8 py-20 text-center sm:px-24">
+    <div className="glow-gold mt-10 flex flex-col items-center gap-7 rounded-[34px] bg-dark px-5 py-12 text-center sm:mt-14 sm:rounded-[50px] sm:px-12 sm:py-16 lg:rounded-[70px] lg:px-24 lg:py-20">
       <div className="flex flex-col items-center gap-3">
-        <AnimatedText as="h2" className="font-heading text-[36px] text-white sm:text-[50px]">
+        <AnimatedText as="h2" className="font-heading text-[clamp(2rem,6vw,3.125rem)] leading-tight text-white">
           Love what you see?
         </AnimatedText>
-        <AnimatedText as="p" className="max-w-[450px] font-body text-[18px] text-white sm:text-[22px]">
+        <AnimatedText as="p" className="max-w-[450px] font-body text-[16px] text-white sm:text-[20px] lg:text-[22px]">
           Let&apos;s talk about bringing this feeling into your own space.
         </AnimatedText>
       </div>
